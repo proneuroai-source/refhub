@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RefHub — коллекция референсов</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=16" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <img
+        src="assets/hero-wave.svg"
+        alt=""
+        aria-hidden="true"
+        class="hero-wave"
+      />
+
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="index.html" class="logo-link" aria-label="RefHub">
+            <img src="assets/logo.svg" alt="RefHub" class="logo-img" />
+          </a>
+
+          <nav class="tabbar" aria-label="Основная навигация">
+            <a
+              href="index.html"
+              class="tabbar-btn is-active"
+              style="text-decoration: none;"
+              aria-current="page"
+            >
+              <img
+                src="assets/icn-collection-light.svg"
+                alt=""
+                aria-hidden="true"
+                class="tabbar-icon icon-light"
+              />
+              <img
+                src="assets/icn-collection-dark.svg"
+                alt=""
+                aria-hidden="true"
+                class="tabbar-icon icon-dark"
+              />
+              <span>Коллекция</span>
+            </a>
+
+            <a
+              href="tools.html"
+              class="tabbar-btn"
+              style="text-decoration: none;"
+            >
+              <img
+                src="assets/icn-tools.svg"
+                alt=""
+                aria-hidden="true"
+                class="tabbar-icon"
+              />
+              <span>Инструменты</span>
+            </a>
+          </nav>
+
+          <div class="header-spacer" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <main id="top" class="main-content">
+        <section id="collection-view" class="container">
+          <div class="hero">
+            <h1 class="hero-title">Коллекция референсов</h1>
+            <p class="hero-subtitle">
+              Сайты, лендинги, интерфейсы, блоки, механики для дизайна и&nbsp;вайб-кодинга.
+              <strong>База референсов пополняется</strong>
+            </p>
+          </div>
+
+          <section class="navigation" aria-label="Фильтры коллекции">
+            <div
+              id="category-tabs"
+              class="category-tabs"
+              role="tablist"
+              aria-label="Разделы"
+            ></div>
+
+            <div class="filters-row">
+              <label class="search-field">
+                <span class="search-icon" aria-hidden="true">
+                  <img
+                    src="assets/search-circle.svg"
+                    alt=""
+                    class="search-icon-circle"
+                  />
+                  <img
+                    src="assets/search-handle.svg"
+                    alt=""
+                    class="search-icon-handle"
+                  />
+                </span>
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Поиск"
+                  autocomplete="off"
+                />
+              </label>
+
+              <div class="filter-controls">
+                <div
+                  class="dropdown"
+                  data-filter="platform"
+                  data-default="Любая платформа"
+                >
+                  <button
+                    type="button"
+                    class="dropdown-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="dropdown-label">Любая платформа</span>
+                    <img
+                      src="assets/chevron.svg"
+                      alt=""
+                      aria-hidden="true"
+                      class="dropdown-chevron"
+                    />
+                  </button>
+                  <ul class="dropdown-menu" role="listbox" hidden></ul>
+                </div>
+
+                <div
+                  class="dropdown"
+                  data-filter="niche"
+                  data-default="Любая ниша"
+                >
+                  <button
+                    type="button"
+                    class="dropdown-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="dropdown-label">Любая ниша</span>
+                    <img
+                      src="assets/chevron.svg"
+                      alt=""
+                      aria-hidden="true"
+                      class="dropdown-chevron"
+                    />
+                  </button>
+                  <ul class="dropdown-menu" role="listbox" hidden></ul>
+                </div>
+
+                <div
+                  class="dropdown"
+                  data-filter="technique"
+                  data-default="Любой приём"
+                >
+                  <button
+                    type="button"
+                    class="dropdown-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="dropdown-label">Любой приём</span>
+                    <img
+                      src="assets/chevron.svg"
+                      alt=""
+                      aria-hidden="true"
+                      class="dropdown-chevron"
+                    />
+                  </button>
+                  <ul class="dropdown-menu" role="listbox" hidden></ul>
+                </div>
+
+                <div
+                  class="dropdown"
+                  data-filter="style"
+                  data-default="Любой стиль"
+                >
+                  <button
+                    type="button"
+                    class="dropdown-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="dropdown-label">Любой стиль</span>
+                    <img
+                      src="assets/chevron.svg"
+                      alt=""
+                      aria-hidden="true"
+                      class="dropdown-chevron"
+                    />
+                  </button>
+                  <ul class="dropdown-menu" role="listbox" hidden></ul>
+                </div>
+
+                <button
+                  id="filter-animation"
+                  type="button"
+                  class="pill-toggle"
+                  aria-pressed="false"
+                >
+                  <img
+                    src="assets/play-triangle.svg"
+                    alt=""
+                    aria-hidden="true"
+                    class="play-icon"
+                  />
+                  <span>Анимация</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section aria-label="Сетка референсов">
+            <div id="cards-grid" class="cards-grid"></div>
+            <div id="empty-state" class="empty-state" hidden>
+              <p>По выбранным фильтрам ничего не найдено.</p>
+              <button id="reset-filters" type="button" class="reset-btn">
+                Сбросить фильтры
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section id="tools-view" class="container tools-view" hidden>
+          <div class="hero">
+            <h1 class="hero-title">Инструменты</h1>
+            <p class="hero-subtitle">
+              Рабочие микросервисы для дизайна и&nbsp;вайб-кодинга.
+              <strong>Раздел в разработке</strong>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <button
+        id="scroll-top-btn"
+        type="button"
+        class="scroll-top-btn"
+        aria-label="Наверх"
+        title="Наверх"
+      >
+        <img src="assets/up.svg" alt="" aria-hidden="true" />
+      </button>
+
+      <footer class="site-footer" aria-label="Подвал сайта"></footer>
+    </div>
+
+    <!-- Reference Modal -->
+    <div
+      id="ref-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <button
+          id="modal-close"
+          type="button"
+          class="modal-close"
+          aria-label="Закрыть"
+          title="Закрыть (Esc)"
+        >
+          <img src="assets/icn-close.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <div class="modal-scroll">
+          <div id="modal-viewport" class="modal-preview">
+            <div id="modal-zoom-stage" class="modal-zoom-stage">
+              <img id="modal-image" src="" alt="" class="modal-image" />
+              <video id="modal-video" src="" class="modal-image" autoplay loop muted playsinline hidden></video>
+            </div>
+            <div class="modal-zoom-controls">
+              <button id="zoom-out" type="button" class="zoom-btn" aria-label="Уменьшить">−</button>
+              <button id="zoom-value" type="button" class="zoom-btn zoom-value" title="Сбросить масштаб (100%)">100%</button>
+              <button id="zoom-in" type="button" class="zoom-btn" aria-label="Увеличить">+</button>
+            </div>
+          </div>
+
+          <div class="modal-body">
+          <h2 id="modal-title" class="modal-title"></h2>
+
+          <div class="modal-meta">
+            <p><span>Код:</span> <strong id="modal-code"></strong></p>
+            <p><span>Раздел:</span> <strong id="modal-category"></strong></p>
+            <p><span>Ниша:</span> <strong id="modal-niche"></strong></p>
+          </div>
+
+          <div class="modal-palette-row">
+            <div class="modal-palette-block">
+              <p class="modal-section-label">Палитра</p>
+              <div id="modal-palette" class="modal-palette-list"></div>
+            </div>
+            <button id="modal-copy-palette" type="button" class="modal-pill-btn">
+              <img src="assets/icn-copy.svg" alt="" aria-hidden="true" class="pill-icn" />
+              <span>Копировать</span>
+            </button>
+          </div>
+
+          <div class="modal-tags-row">
+            <button id="modal-technique-btn" type="button" class="modal-pill-btn">
+              <img src="assets/icn-tag.svg" alt="" aria-hidden="true" class="pill-icn" />
+              <span id="modal-technique"></span>
+            </button>
+          </div>
+
+          <div class="modal-note-box">
+            <p class="modal-note-label">На что обратить внимание</p>
+            <p id="modal-note" class="modal-note-text"></p>
+          </div>
+
+          <div class="modal-actions">
+            <div class="modal-actions-left">
+              <button id="modal-copy-ai" type="button" class="modal-pill-btn is-primary">
+                <img src="assets/icn-ai.svg" alt="" aria-hidden="true" class="pill-icn-lg" />
+                <span>Копировать контекст для AI</span>
+              </button>
+              <button id="modal-copy-code" type="button" class="modal-pill-btn">
+                <img src="assets/icn-copy.svg" alt="" aria-hidden="true" class="pill-icn" />
+                <span>Копировать код</span>
+              </button>
+            </div>
+            <a
+              id="modal-source-link"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              class="modal-source-link"
+            >
+              Открыть источник
+            </a>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js?v=11" defer></script>
+  </body>
+</html>

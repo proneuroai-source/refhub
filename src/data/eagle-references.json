@@ -1,0 +1,150 @@
+[
+  {
+    "id": "MY5Z0XTDKO12U",
+    "name": "L1 — Amber Studio",
+    "url": "https://amber.framer.media/",
+    "annotation": "Полноэкранный hero с крупным дисплейным заголовком поверх портретного/видео-фона и лёгким затемнением. Минималистичная шапка в одну строку и нижний «мета-бар» (позиционирование, локация, время) — удобно забирать как каркас под шоурил или студию.",
+    "tags": [
+      "Портфолио"
+    ],
+    "ext": "png",
+    "width": 1920,
+    "height": 1080,
+    "folders": [
+      "Landing Page"
+    ],
+    "palette": [
+      "#526D8D",
+      "#EEF2F5",
+      "#114B7A",
+      "#0C2144",
+      "#71829B"
+    ],
+    "mediaPath": "/eagle-media/MY5Z0XTDKO12U.png",
+    "mediaExt": "png",
+    "mtime": 1798383370850
+  },
+  {
+    "id": "MY5YYYKA7Z80R",
+    "name": "L2 — Arpeggio",
+    "url": "https://arpeggio.framer.website/#top",
+    "annotation": "Длинный лендинг агентства по подписке с кейсами, метриками, тарифами и FAQ. Крупный акцентный логотип в hero, контрастная типографика (гротеск + антиква), плотные блоки и карточки-мокапы — удобно брать как структуру под продающий сайт студии.",
+    "tags": [
+      "Портфолио"
+    ],
+    "ext": "png",
+    "width": 1920,
+    "height": 1080,
+    "folders": [
+      "Landing Page"
+    ],
+    "palette": [
+      "#0B96B9",
+      "#EE480D",
+      "#67B1C3",
+      "#21607A",
+      "#A9CED4"
+    ],
+    "mediaPath": "/eagle-media/MY5YYYKA7Z80R.png",
+    "mediaExt": "png",
+    "mtime": 1798383278506
+  },
+  {
+    "id": "MY5Y3M0QS7V9F",
+    "name": "Perihelion  Event  Conference Website Template for Framer",
+    "url": "https://generous-panda-657887.framer.app/",
+    "annotation": "",
+    "tags": [],
+    "ext": "png",
+    "width": 1920,
+    "height": 1080,
+    "folders": [
+      "Без раздела"
+    ],
+    "palette": [
+      "#0C0505",
+      "#663631",
+      "#D5CFD7",
+      "#BF3116",
+      "#351919"
+    ],
+    "mediaPath": "/eagle-media/MY5Y3M0QS7V9F.png",
+    "mediaExt": "png",
+    "mtime": 1798381815895
+  },
+  {
+    "id": "MY00KQ8R29VS7",
+    "name": "B2 — Bento Benefits Grid",
+    "url": "https://arpeggio.framer.website/#top",
+    "annotation": "Светлая bento-сетка преимуществ и услуг из разнокалиберных карточек с тонкими разделителями: сочетает фото, UI-мокапы, крупные цифры метрик и одну контрастную оранжевую акцентную плитку (Design Dashboard). Хорошо подходит для плотной упаковки преимуществ, цифр и визуальных доказательств без ощущения перегруза (источник: Arpeggio).",
+    "tags": [
+      "Bento"
+    ],
+    "ext": "png",
+    "width": 1712,
+    "height": 1425,
+    "folders": [
+      "Блоки"
+    ],
+    "palette": [
+      "#EEEFEE",
+      "#2B2B29",
+      "#9AA2A1",
+      "#E84F11",
+      "#C4C7C4"
+    ],
+    "mediaPath": "/eagle-media/MY00KQ8R29VS7.png",
+    "mediaExt": "png",
+    "mtime": 1798023176681
+  },
+  {
+    "id": "MXZYFPTIW8PGZ",
+    "name": "M1 — Circle Theme Reveal",
+    "url": "",
+    "annotation": "Скролл-переход от тёмной секции со статистикой к белому экрану «what we do» через расширяющийся круг поверх бегущей строки логотипов (около 0.5–0.7 с до полного перекрытия). Для нейросети это сигнал делать scroll-linked clip-path: circle() / маску с контрастной сменой темы и акцентной точкой.",
+    "tags": [
+      "Переход"
+    ],
+    "ext": "mp4",
+    "width": 1920,
+    "height": 1080,
+    "folders": [
+      "Механики"
+    ],
+    "palette": [
+      "#040404",
+      "#B2BBB5",
+      "#5D5A51",
+      "#2E2B29",
+      "#768979"
+    ],
+    "mediaPath": "/eagle-media/MXZYFPTIW8PGZ.mp4",
+    "mediaExt": "mp4",
+    "mtime": 1798019388300
+  },
+  {
+    "id": "MXZXY70MFJ816",
+    "name": "B1 — Side Stats Case Row",
+    "url": "https://arpeggio.framer.website/#top",
+    "annotation": "Трёхколоночный блок кейса на тёмном фоне: слева медиа с кнопкой-таблеткой watch reel поверх фото, по центру заголовок, описание и ссылка view project, справа — узкая колонка с вертикальными метриками за разделительной линией (источник: Arpeggio).",
+    "tags": [
+      "Портфолио"
+    ],
+    "ext": "png",
+    "width": 1919,
+    "height": 686,
+    "folders": [
+      "Блоки"
+    ],
+    "palette": [
+      "#050505",
+      "#AAB1A9",
+      "#626055",
+      "#E0E8E8",
+      "#98896A"
+    ],
+    "mediaPath": "/eagle-media/MXZXY70MFJ816.png",
+    "mediaExt": "png",
+    "mtime": 1798018766096
+  }
+]
