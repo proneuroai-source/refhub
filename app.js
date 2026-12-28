@@ -643,12 +643,22 @@ function bindEvents() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  const footerEl = document.querySelector('.site-footer');
   const updateScrollTopVisibility = () => {
-    const isVisible = window.scrollY > 360;
+    const scrolledEnough = window.scrollY > 360;
+    let overlapsFooter = false;
+    if (footerEl) {
+      const footerTop = footerEl.getBoundingClientRect().top;
+      const btnBottomOffset = window.innerWidth <= 640 ? 24 : 40;
+      const btnBottomViewport = window.innerHeight - btnBottomOffset;
+      overlapsFooter = footerTop <= btnBottomViewport + 12;
+    }
+    const isVisible = scrolledEnough && !overlapsFooter;
     els.scrollTopBtn.classList.toggle('is-visible', isVisible);
   };
 
   window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
+  window.addEventListener('resize', updateScrollTopVisibility, { passive: true });
   updateScrollTopVisibility();
 
   bindModalEvents();
