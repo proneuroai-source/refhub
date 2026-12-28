@@ -106,6 +106,46 @@ const CODE_PREFIX_TO_CATEGORY = {
   M: 'Механики',
 };
 
+const ANIMATION_TAGS = new Set(['анимация', 'анимация и микроинтеракции']);
+
+const STYLE_TAGS = new Set([
+  'минимализм',
+  'швейцарский / типографика',
+  'брутализм',
+  'темная тема',
+  'тёмная тема',
+  'светлый / чистый',
+  'глассморфизм / градиенты',
+  'ретро / винтаж',
+  'футуризм / кибер',
+  'иллюстративный',
+]);
+
+const TECHNIQUE_TAGS = new Set([
+  'переход',
+  'bento',
+  'bento-сетка',
+  'скроллителлинг',
+  'webgl / interactive',
+  '3d и webgl',
+  'видеофон',
+  'крупная типографика',
+  'горизонтальный скролл',
+  'интерактивный курсор',
+  'лк и профиль',
+  'корзина / чекаут',
+  'карточка товара',
+  'формы / авторизация',
+]);
+
+const PLATFORM_TAGS = new Set([
+  'web',
+  'mobile',
+  'web / desktop',
+  'mobile / app',
+  'tablet / adaptive',
+]);
+
 function normalizeEagleItem(raw, index) {
   if (raw && raw.title && raw.code) {
     return raw;
@@ -153,8 +193,23 @@ function normalizeEagleItem(raw, index) {
         ? 'contain'
         : 'cover');
 
-  const rawNiche = tags[0] || (rawFolder !== 'Без раздела' ? rawFolder : '');
-  const niche = /^webgl\s*\/\s*interactive$/i.test(rawNiche) ? '' : rawNiche;
+  let niche = '';
+  let technique = '';
+  let style = '';
+
+  for (const tag of tags) {
+    const lower = tag.trim().toLowerCase();
+    if (!lower || ANIMATION_TAGS.has(lower) || PLATFORM_TAGS.has(lower)) {
+      continue;
+    }
+    if (STYLE_TAGS.has(lower)) {
+      if (!style) style = tag;
+    } else if (TECHNIQUE_TAGS.has(lower)) {
+      if (!technique) technique = tag;
+    } else if (!niche) {
+      niche = tag;
+    }
+  }
 
   return {
     id: raw.id,
@@ -164,12 +219,16 @@ function normalizeEagleItem(raw, index) {
     platform,
     fit,
     niche,
-    technique: tags[1] || tags[0] || '',
-    style: tags[2] || '',
+    technique,
+    style,
     tags,
     animated:
       isVideo ||
-      tags.some((t) => ['анимация', 'переход'].includes(t.toLowerCase())),
+      tags.some((t) =>
+        ['анимация', 'анимация и микроинтеракции', 'переход'].includes(
+          t.toLowerCase(),
+        ),
+      ),
     isVideo,
     preview,
     poster,
@@ -809,10 +868,13 @@ function bindModalEvents() {
 async function init() {
   state.items = await loadReferences();
 
+  const notAnimation = (val) =>
+    Boolean(val) && !ANIMATION_TAGS.has(String(val).trim().toLowerCase());
+
   const valuesByFilter = {
     platform: ['Web', 'Mobile', ...state.items.map((item) => item.platform)],
-    niche: state.items.map((item) => item.niche),
-    technique: state.items.map((item) => item.technique),
+    niche: state.items.map((item) => item.niche).filter(notAnimation),
+    technique: state.items.map((item) => item.technique).filter(notAnimation),
     style: state.items.map((item) => item.style),
   };
 
