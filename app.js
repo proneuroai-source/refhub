@@ -31,7 +31,7 @@ const FALLBACK_REFERENCES = [
 const state = {
   items: [],
   view: 'collection',
-  category: 'Все',
+  category: null,
   search: '',
   platform: '',
   niche: '',
@@ -393,8 +393,7 @@ function renderCategoryTabs() {
     btn.setAttribute('aria-selected', String(state.category === cat));
     btn.innerHTML = `<span>${cat}</span><span class="cat-count">${count}</span>`;
     btn.addEventListener('click', () => {
-      state.category =
-        cat !== 'Все' && state.category === cat ? null : cat;
+      state.category = state.category === cat ? null : cat;
       renderCategoryTabs();
       renderCards();
     });
@@ -611,7 +610,7 @@ function bindEvents() {
   });
 
   els.resetBtn.addEventListener('click', () => {
-    state.category = 'Все';
+    state.category = null;
     state.search = '';
     state.platform = '';
     state.niche = '';
