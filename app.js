@@ -95,18 +95,34 @@ const FOLDER_TO_CATEGORY = {
   'русские': 'Русские',
 };
 
+const CODE_PREFIX_TO_CATEGORY = {
+  R: 'Русские',
+  L: 'Landing page',
+  S: 'Сайты',
+  I: 'Интерфейсы',
+  D: 'Дашборды',
+  U: 'UI-Shots',
+  B: 'Блоки',
+  M: 'Механики',
+};
+
 function normalizeEagleItem(raw, index) {
   if (raw && raw.title && raw.code) {
     return raw;
   }
 
   const fullName = String(raw.name || raw.id || '').trim();
-  const codeMatch = fullName.match(/^([A-Za-zА-Яа-я0-9_-]{1,8})\s+[—-]\s+(.+)$/);
+  const codeMatch = fullName.match(/^([A-Za-zА-Яа-я0-9_-]{1,8})\s+[—–-]\s+(.+)$/);
   const code = codeMatch ? codeMatch[1] : `E${index + 1}`;
   const title = codeMatch ? codeMatch[2] : fullName;
 
   const rawFolder = (Array.isArray(raw.folders) && raw.folders[0]) || 'Без раздела';
-  const category = FOLDER_TO_CATEGORY[rawFolder.toLowerCase()] || rawFolder;
+  const mappedFolder = FOLDER_TO_CATEGORY[rawFolder.toLowerCase()] || rawFolder;
+  const codePrefix = code.charAt(0).toUpperCase();
+  const category =
+    mappedFolder === 'Без раздела' && CODE_PREFIX_TO_CATEGORY[codePrefix]
+      ? CODE_PREFIX_TO_CATEGORY[codePrefix]
+      : mappedFolder;
 
   const tags = Array.isArray(raw.tags) ? raw.tags : [];
   const isMobile =
@@ -187,83 +203,24 @@ function closeAllDropdowns(exceptEl = null) {
   }
 }
 
-const MOCK_FILTER_OPTIONS = {
-  platform: [
-    { value: '', label: 'Все платформы', count: 5897 },
-    { value: 'Web / Desktop', label: 'Web / Desktop', count: 4120 },
-    { value: 'Mobile / App', label: 'Mobile / App', count: 980 },
-    { value: 'Tablet / Adaptive', label: 'Tablet / Adaptive', count: 520 },
-    { value: 'WebGL / Interactive', label: 'WebGL / Interactive', count: 277 },
-  ],
-  niche: [
-    { value: '', label: 'Все ниши', count: 5897 },
-    { value: 'Финтех и банки', label: 'Финтех и банки', count: 420 },
-    { value: 'Недвижимость', label: 'Недвижимость', count: 310 },
-    { value: 'AI и SaaS', label: 'AI и SaaS', count: 890 },
-    { value: 'Портфолио и студии', label: 'Портфолио и студии', count: 1140 },
-    { value: 'E-commerce и ритейл', label: 'E-commerce и ритейл', count: 900 },
-    { value: 'Образование', label: 'Образование', count: 260 },
-    { value: 'Медицина и здоровье', label: 'Медицина и здоровье', count: 185 },
-    { value: 'Фудтех и доставка', label: 'Фудтех и доставка', count: 215 },
-    { value: 'Путешествия', label: 'Путешествия', count: 190 },
-    { value: 'Медиа и блоги', label: 'Медиа и блоги', count: 340 },
-    { value: 'B2B и промышленность', label: 'B2B и промышленность', count: 295 },
-    { value: 'Другое', label: 'Другое', count: 752 },
-  ],
-  technique: [
-    { value: '', label: 'Все приёмы', count: 5897 },
-    { value: 'Видеофон', label: 'Видеофон', count: 410 },
-    { value: '3D и WebGL', label: '3D и WebGL', count: 280 },
-    { value: 'Скроллителлинг', label: 'Скроллителлинг', count: 345 },
-    { value: 'Крупная типографика', label: 'Крупная типографика', count: 620 },
-    { value: 'Bento-сетка', label: 'Bento-сетка', count: 390 },
-    { value: 'Анимация и микроинтеракции', label: 'Анимация и микроинтеракции', count: 540 },
-    { value: 'Горизонтальный скролл', label: 'Горизонтальный скролл', count: 145 },
-    { value: 'Интерактивный курсор', label: 'Интерактивный курсор', count: 210 },
-    { value: 'ЛК и профиль', label: 'ЛК и профиль', count: 120 },
-    { value: 'Корзина / Чекаут', label: 'Корзина / Чекаут', count: 165 },
-    { value: 'Карточка товара', label: 'Карточка товара', count: 230 },
-    { value: 'Формы / Авторизация', label: 'Формы / Авторизация', count: 195 },
-  ],
-  style: [
-    { value: '', label: 'Все стили', count: 5897 },
-    { value: 'Минимализм', label: 'Минимализм', count: 1420 },
-    { value: 'Швейцарский / Типографика', label: 'Швейцарский / Типографика', count: 680 },
-    { value: 'Брутализм', label: 'Брутализм', count: 315 },
-    { value: 'Тёмная тема', label: 'Тёмная тема', count: 940 },
-    { value: 'Светлый / Чистый', label: 'Светлый / Чистый', count: 1290 },
-    { value: 'Глассморфизм / Градиенты', label: 'Глассморфизм / Градиенты', count: 410 },
-    { value: 'Ретро / Винтаж', label: 'Ретро / Винтаж', count: 190 },
-    { value: 'Футуризм / Кибер', label: 'Футуризм / Кибер', count: 245 },
-    { value: 'Иллюстративный', label: 'Иллюстративный', count: 407 },
-  ],
-};
-
 function populateDropdown(dropdownEl, values) {
   const filterKey = dropdownEl.dataset.filter;
   const defaultLabel = dropdownEl.dataset.default;
   const menu = dropdownEl.querySelector('.dropdown-menu');
   const labelEl = dropdownEl.querySelector('.dropdown-label');
 
-  const isMockList =
-    Array.isArray(values) && values.length > 0 && typeof values[0] === 'object';
-
-  const options = isMockList
-    ? values
-    : [{ value: '', label: defaultLabel }].concat(
-        [...new Set(values.filter(Boolean))]
-          .sort((a, b) => a.localeCompare(b, 'ru'))
-          .map((val) => ({ value: val, label: val })),
-      );
+  const unique = [...new Set(values.filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, 'ru'),
+  );
+  const options = [{ value: '', label: defaultLabel }].concat(
+    unique.map((val) => ({ value: val, label: val })),
+  );
 
   menu.innerHTML = '';
   for (const opt of options) {
-    const count =
-      typeof opt.count === 'number'
-        ? opt.count
-        : opt.value
-          ? state.items.filter((item) => item[filterKey] === opt.value).length
-          : state.items.length;
+    const count = opt.value
+      ? state.items.filter((item) => item[filterKey] === opt.value).length
+      : state.items.length;
 
     const li = document.createElement('li');
     const btn = document.createElement('button');
@@ -332,24 +289,16 @@ function getFilteredItems() {
     if (state.category !== 'Все' && item.category !== state.category) {
       return false;
     }
-    if (
-      state.platform &&
-      !MOCK_FILTER_OPTIONS.platform &&
-      item.platform !== state.platform
-    ) {
+    if (state.platform && item.platform !== state.platform) {
       return false;
     }
-    if (state.niche && !MOCK_FILTER_OPTIONS.niche && item.niche !== state.niche) {
+    if (state.niche && item.niche !== state.niche) {
       return false;
     }
-    if (
-      state.technique &&
-      !MOCK_FILTER_OPTIONS.technique &&
-      item.technique !== state.technique
-    ) {
+    if (state.technique && item.technique !== state.technique) {
       return false;
     }
-    if (state.style && !MOCK_FILTER_OPTIONS.style && item.style !== state.style) {
+    if (state.style && item.style !== state.style) {
       return false;
     }
     if (state.animatedOnly && !item.animated) {
@@ -849,11 +798,10 @@ async function init() {
   state.items = await loadReferences();
 
   const valuesByFilter = {
-    platform: MOCK_FILTER_OPTIONS.platform || ['Web', 'Mobile'],
-    niche: MOCK_FILTER_OPTIONS.niche || state.items.map((item) => item.niche),
-    technique:
-      MOCK_FILTER_OPTIONS.technique || state.items.map((item) => item.technique),
-    style: MOCK_FILTER_OPTIONS.style || state.items.map((item) => item.style),
+    platform: ['Web', 'Mobile', ...state.items.map((item) => item.platform)],
+    niche: state.items.map((item) => item.niche),
+    technique: state.items.map((item) => item.technique),
+    style: state.items.map((item) => item.style),
   };
 
   for (const dropdown of els.dropdowns) {
