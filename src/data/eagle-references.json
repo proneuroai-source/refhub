@@ -51,15 +51,18 @@
   },
   {
     "id": "MY5Y3M0QS7V9F",
-    "name": "Perihelion  Event  Conference Website Template for Framer",
+    "name": "L3 — Generous Panda",
     "url": "https://generous-panda-657887.framer.app/",
-    "annotation": "",
-    "tags": [],
+    "annotation": "Scroll-zoom к «Солнцу» в первом экране и halftone-портреты с линзой/просветами при наведении; следить за плавностью масштабирования, контрастом и читаемостью текста.",
+    "tags": [
+      "Брутализм",
+      "WebGL / Interactive"
+    ],
     "ext": "png",
     "width": 1920,
     "height": 1080,
     "folders": [
-      "Без раздела"
+      "Landing Page"
     ],
     "palette": [
       "#0C0505",
