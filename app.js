@@ -153,6 +153,9 @@ function normalizeEagleItem(raw, index) {
         ? 'contain'
         : 'cover');
 
+  const rawNiche = tags[0] || (rawFolder !== 'Без раздела' ? rawFolder : '');
+  const niche = /^webgl\s*\/\s*interactive$/i.test(rawNiche) ? '' : rawNiche;
+
   return {
     id: raw.id,
     code,
@@ -160,7 +163,7 @@ function normalizeEagleItem(raw, index) {
     category,
     platform,
     fit,
-    niche: tags[0] || rawFolder,
+    niche,
     technique: tags[1] || tags[0] || '',
     style: tags[2] || '',
     tags,
@@ -418,7 +421,7 @@ function renderCards() {
     meta.className = 'card-meta';
     meta.innerHTML = `
       <h2 class="card-title">${item.title}</h2>
-      <p class="card-subtitle">${item.code} / ${item.niche}</p>
+      <p class="card-subtitle">${item.code} / ${item.niche || item.category}</p>
     `;
 
     card.appendChild(previewBox);
@@ -625,7 +628,16 @@ function openModal(item) {
   els.modalTitle.textContent = item.title;
   els.modalCode.textContent = item.code;
   els.modalCategory.textContent = item.category;
-  els.modalNiche.textContent = item.niche;
+
+  const modalNicheValue =
+    item.niche && !/^webgl\s*\/\s*interactive$/i.test(item.niche)
+      ? item.niche
+      : '';
+  const nicheRow = els.modalNiche.parentElement;
+  els.modalNiche.textContent = modalNicheValue;
+  if (nicheRow) {
+    nicheRow.hidden = !modalNicheValue;
+  }
 
   els.modalTechniqueBtn.hidden = !item.technique;
   els.modalTechnique.textContent = item.technique || '';
@@ -774,7 +786,7 @@ function bindModalEvents() {
       `Код: ${item.code}`,
       `Название: ${item.title}`,
       `Раздел: ${item.category}`,
-      `Ниша: ${item.niche}`,
+      `Ниша: ${item.niche || '—'}`,
       `Платформа: ${item.platform}`,
       `Палитра: ${(item.palette || []).join(', ') || '—'}`,
       `Теги: ${tags.join(', ') || '—'}`,
