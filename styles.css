@@ -932,6 +932,11 @@ body {
   opacity: 1;
 }
 
+.modal-tags-row[hidden],
+.modal-pill-btn[hidden] {
+  display: none;
+}
+
 .modal-tags-row {
   display: flex;
   flex-wrap: wrap;

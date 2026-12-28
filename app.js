@@ -70,8 +70,7 @@ const els = {
   modalNiche: document.getElementById('modal-niche'),
   modalPalette: document.getElementById('modal-palette'),
   modalCopyPalette: document.getElementById('modal-copy-palette'),
-  modalTechniqueBtn: document.getElementById('modal-technique-btn'),
-  modalTechnique: document.getElementById('modal-technique'),
+  modalTagsRow: document.getElementById('modal-tags-row'),
   modalNote: document.getElementById('modal-note'),
   modalCopyAi: document.getElementById('modal-copy-ai'),
   modalCopyCode: document.getElementById('modal-copy-code'),
@@ -698,8 +697,33 @@ function openModal(item) {
     nicheRow.hidden = !modalNicheValue;
   }
 
-  els.modalTechniqueBtn.hidden = !item.technique;
-  els.modalTechnique.textContent = item.technique || '';
+  const sourceTags = Array.isArray(item.tags) && item.tags.length > 0
+    ? item.tags
+    : [item.technique, item.style].filter(Boolean);
+
+  const seenTags = new Set();
+  const nicheLower = modalNicheValue.trim().toLowerCase();
+  const modalTags = sourceTags.filter((rawTag) => {
+    const clean = String(rawTag || '').trim();
+    if (!clean) return false;
+    const lower = clean.toLowerCase();
+    if (nicheLower && lower === nicheLower) return false;
+    if (seenTags.has(lower)) return false;
+    seenTags.add(lower);
+    return true;
+  });
+
+  els.modalTagsRow.innerHTML = '';
+  els.modalTagsRow.hidden = modalTags.length === 0;
+  for (const tag of modalTags) {
+    const tagBtn = document.createElement('button');
+    tagBtn.type = 'button';
+    tagBtn.className = 'modal-pill-btn';
+    tagBtn.innerHTML = `<img src="assets/icn-tag.svg" alt="" aria-hidden="true" class="pill-icn" /><span></span>`;
+    tagBtn.querySelector('span').textContent = tag;
+    tagBtn.addEventListener('click', () => applyModalTagFilter(tag));
+    els.modalTagsRow.appendChild(tagBtn);
+  }
   els.modalNote.textContent =
     item.note || 'Пометка не добавлена — можно дописать в Eagle.';
 
@@ -733,6 +757,45 @@ function openModal(item) {
 
   els.modal.hidden = false;
   document.body.style.overflow = 'hidden';
+}
+
+function applyModalTagFilter(tag) {
+  const lower = String(tag || '').trim().toLowerCase();
+  closeModal();
+
+  if (ANIMATION_TAGS.has(lower)) {
+    state.animatedOnly = true;
+    els.animationBtn.classList.add('is-active');
+    els.animationBtn.setAttribute('aria-pressed', 'true');
+    renderCards();
+    return;
+  }
+
+  const filterKey = STYLE_TAGS.has(lower)
+    ? 'style'
+    : TECHNIQUE_TAGS.has(lower)
+      ? 'technique'
+      : null;
+
+  if (filterKey) {
+    state[filterKey] = tag;
+    const dropdown = document.querySelector(`.dropdown[data-filter="${filterKey}"]`);
+    if (dropdown) {
+      dropdown.classList.add('has-value');
+      dropdown.querySelector('.dropdown-label').textContent = tag;
+      for (const optionBtn of dropdown.querySelectorAll('.dropdown-option')) {
+        const label = optionBtn.querySelector('.dropdown-option-label')?.textContent;
+        const selected = label === tag;
+        optionBtn.classList.toggle('is-selected', selected);
+        optionBtn.setAttribute('aria-selected', String(selected));
+      }
+    }
+  } else {
+    state.search = tag;
+    els.searchInput.value = tag;
+  }
+
+  renderCards();
 }
 
 function closeModal() {
@@ -819,19 +882,6 @@ function bindModalEvents() {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${size}" viewBox="0 0 ${width} ${size}">${circles}</svg>`;
     await copyText(svg);
     flashButtonLabel(els.modalCopyPalette, '✓ Скопировано');
-  });
-
-  els.modalTechniqueBtn.addEventListener('click', () => {
-    const tech = state.activeItem?.technique;
-    if (!tech) return;
-    closeModal();
-    state.technique = tech;
-    const techDropdown = document.querySelector('.dropdown[data-filter="technique"]');
-    if (techDropdown) {
-      techDropdown.classList.add('has-value');
-      techDropdown.querySelector('.dropdown-label').textContent = tech;
-    }
-    renderCards();
   });
 
   els.modalCopyAi.addEventListener('click', async () => {
