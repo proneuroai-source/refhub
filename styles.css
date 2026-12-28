@@ -499,7 +499,7 @@ body {
 .ref-card {
   display: flex;
   flex-direction: column;
-  gap: 19px;
+  gap: 12px;
   text-decoration: none;
   color: inherit;
 }
@@ -569,24 +569,24 @@ body {
 .card-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   padding: 0 4px;
 }
 
 .card-title {
   margin: 0;
   color: var(--text-2);
-  font-size: 25px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.25;
 }
 
 .card-subtitle {
   margin: 0;
   color: var(--text-3);
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 /* Empty state */
