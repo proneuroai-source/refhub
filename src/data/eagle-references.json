@@ -133,8 +133,8 @@
     "url": "https://generous-panda-657887.framer.app/",
     "annotation": "Scroll-zoom к «Солнцу» в первом экране и halftone-портреты с линзой/просветами при наведении; следить за плавностью масштабирования, контрастом и читаемостью текста.",
     "tags": [
-      "Брутализм",
-      "WebGL / Interactive"
+      "WebGL / Interactive",
+      "Скроллителлинг"
     ],
     "ext": "png",
     "width": 1920,
