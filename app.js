@@ -393,7 +393,8 @@ function renderCategoryTabs() {
     btn.setAttribute('aria-selected', String(state.category === cat));
     btn.innerHTML = `<span>${cat}</span><span class="cat-count">${count}</span>`;
     btn.addEventListener('click', () => {
-      state.category = cat;
+      state.category =
+        cat !== 'Все' && state.category === cat ? null : cat;
       renderCategoryTabs();
       renderCards();
     });
@@ -406,7 +407,11 @@ function getFilteredItems() {
   const query = state.search.trim().toLowerCase();
 
   return state.items.filter((item) => {
-    if (state.category !== 'Все' && !matchesCategory(item, state.category)) {
+    if (
+      state.category &&
+      state.category !== 'Все' &&
+      !matchesCategory(item, state.category)
+    ) {
       return false;
     }
     if (state.platform && item.platform !== state.platform) {
