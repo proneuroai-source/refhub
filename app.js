@@ -123,6 +123,13 @@ const CATEGORY_CODE_PREFIX = {
 
 function matchesCategory(item, cat) {
   if (cat === 'Все') return true;
+  if (cat === 'Русские') {
+    if (item.category === 'Русские') return true;
+    return (
+      Array.isArray(item.tags) &&
+      item.tags.some((t) => String(t).trim().toLowerCase() === 'ru')
+    );
+  }
   if (item.category === cat) return true;
   const expectedPrefix = CATEGORY_CODE_PREFIX[cat];
   if (expectedPrefix && typeof item.code === 'string') {
@@ -130,6 +137,27 @@ function matchesCategory(item, cat) {
   }
   return false;
 }
+
+const LANGUAGE_TAGS = new Set(['ru', 'en']);
+
+const CANONICAL_NICHES = [
+  'Финтех и банки',
+  'Недвижимость',
+  'AI и SaaS',
+  'Портфолио и студии',
+  'E-commerce и ритейл',
+  'Образование',
+  'Медицина и здоровье',
+  'Фудтех и доставка',
+  'Путешествия',
+  'Медиа и блоги',
+  'B2B и промышленность',
+  'Другое',
+];
+
+const NICHE_BY_LOWER = new Map(
+  CANONICAL_NICHES.map((label) => [label.toLowerCase(), label]),
+);
 
 const ANIMATION_TAGS = new Set(['анимация', 'анимация и микроинтеракции']);
 
@@ -223,16 +251,21 @@ function normalizeEagleItem(raw, index) {
   let style = '';
 
   for (const tag of tags) {
-    const lower = tag.trim().toLowerCase();
-    if (!lower || ANIMATION_TAGS.has(lower) || PLATFORM_TAGS.has(lower)) {
+    const lower = String(tag || '').trim().toLowerCase();
+    if (
+      !lower ||
+      LANGUAGE_TAGS.has(lower) ||
+      ANIMATION_TAGS.has(lower) ||
+      PLATFORM_TAGS.has(lower)
+    ) {
       continue;
     }
-    if (STYLE_TAGS.has(lower)) {
+    if (NICHE_BY_LOWER.has(lower)) {
+      if (!niche) niche = NICHE_BY_LOWER.get(lower);
+    } else if (STYLE_TAGS.has(lower)) {
       if (!style) style = tag;
     } else if (TECHNIQUE_TAGS.has(lower)) {
       if (!technique) technique = tag;
-    } else if (!niche) {
-      niche = tag;
     }
   }
 
@@ -713,9 +746,10 @@ function openModal(item) {
   els.modalCode.textContent = item.code;
   els.modalCategory.textContent = item.category;
 
+  const rawNicheLower = String(item.niche || '').trim().toLowerCase();
   const modalNicheValue =
-    item.niche && !/^webgl\s*\/\s*interactive$/i.test(item.niche)
-      ? item.niche
+    rawNicheLower && !LANGUAGE_TAGS.has(rawNicheLower) && NICHE_BY_LOWER.has(rawNicheLower)
+      ? NICHE_BY_LOWER.get(rawNicheLower)
       : '';
   const nicheRow = els.modalNiche.parentElement;
   els.modalNiche.textContent = modalNicheValue;
@@ -946,10 +980,12 @@ async function init() {
 
   const notAnimation = (val) =>
     Boolean(val) && !ANIMATION_TAGS.has(String(val).trim().toLowerCase());
+  const isCanonicalNiche = (val) =>
+    Boolean(val) && NICHE_BY_LOWER.has(String(val).trim().toLowerCase());
 
   const valuesByFilter = {
     platform: ['Web', 'Mobile', ...state.items.map((item) => item.platform)],
-    niche: state.items.map((item) => item.niche).filter(notAnimation),
+    niche: state.items.map((item) => item.niche).filter(isCanonicalNiche),
     technique: state.items.map((item) => item.technique).filter(notAnimation),
     style: state.items.map((item) => item.style),
   };
