@@ -6,6 +6,8 @@ const CATEGORIES = [
   'Интерфейсы',
   'Дашборды',
   'UI-Shots',
+  'Продукт',
+  'E-commerce',
   'Блоки',
   'Механики',
 ];
@@ -87,6 +89,13 @@ const FOLDER_TO_CATEGORY = {
   'dashboards': 'Дашборды',
   'дашборды': 'Дашборды',
   'ui-shots': 'UI-Shots',
+  'product': 'Продукт',
+  'продукт': 'Продукт',
+  'e-commerce': 'E-commerce',
+  'ecommerce': 'E-commerce',
+  'e-comm': 'E-commerce',
+  'интернет-магазины': 'E-commerce',
+  'магазины': 'E-commerce',
   'blocks': 'Блоки',
   'блоки': 'Блоки',
   'mechanics': 'Механики',
@@ -101,9 +110,26 @@ const CODE_PREFIX_TO_CATEGORY = {
   I: 'Интерфейсы',
   D: 'Дашборды',
   U: 'UI-Shots',
+  P: 'Продукт',
+  E: 'E-commerce',
   B: 'Блоки',
   M: 'Механики',
 };
+
+const CATEGORY_CODE_PREFIX = {
+  Продукт: 'P',
+  'E-commerce': 'E',
+};
+
+function matchesCategory(item, cat) {
+  if (cat === 'Все') return true;
+  if (item.category === cat) return true;
+  const expectedPrefix = CATEGORY_CODE_PREFIX[cat];
+  if (expectedPrefix && typeof item.code === 'string') {
+    return item.code.trim().toUpperCase().startsWith(expectedPrefix);
+  }
+  return false;
+}
 
 const ANIMATION_TAGS = new Set(['анимация', 'анимация и микроинтеракции']);
 
@@ -325,7 +351,7 @@ function renderCategoryTabs() {
     const count =
       cat === 'Все'
         ? state.items.length
-        : state.items.filter((item) => item.category === cat).length;
+        : state.items.filter((item) => matchesCategory(item, cat)).length;
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -347,7 +373,7 @@ function getFilteredItems() {
   const query = state.search.trim().toLowerCase();
 
   return state.items.filter((item) => {
-    if (state.category !== 'Все' && item.category !== state.category) {
+    if (state.category !== 'Все' && !matchesCategory(item, state.category)) {
       return false;
     }
     if (state.platform && item.platform !== state.platform) {
