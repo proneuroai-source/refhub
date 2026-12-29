@@ -57,6 +57,8 @@ const els = {
   emptyState: document.getElementById('empty-state'),
   resetBtn: document.getElementById('reset-filters'),
   scrollTopBtn: document.getElementById('scroll-top-btn'),
+  heroRefsCount: document.getElementById('hero-refs-count'),
+  heroRefsWord: document.getElementById('hero-refs-word'),
   modal: document.getElementById('ref-modal'),
   modalClose: document.getElementById('modal-close'),
   modalViewport: document.getElementById('modal-viewport'),
@@ -989,8 +991,23 @@ function bindModalEvents() {
   });
 }
 
+function formatRefWord(count) {
+  const mod100 = Math.abs(count) % 100;
+  const mod10 = mod100 % 10;
+  if (mod100 >= 11 && mod100 <= 14) return 'рефов';
+  if (mod10 === 1) return 'реф';
+  if (mod10 >= 2 && mod10 <= 4) return 'рефа';
+  return 'рефов';
+}
+
 async function init() {
   state.items = await loadReferences();
+
+  if (els.heroRefsCount && els.heroRefsWord) {
+    const total = state.items.length;
+    els.heroRefsCount.textContent = String(total);
+    els.heroRefsWord.textContent = formatRefWord(total);
+  }
 
   const notAnimation = (val) =>
     Boolean(val) && !ANIMATION_TAGS.has(String(val).trim().toLowerCase());
