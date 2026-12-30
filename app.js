@@ -148,6 +148,7 @@ const CANONICAL_NICHES = [
   'AI и SaaS',
   'Портфолио и студии',
   'E-commerce и ритейл',
+  'Подписки',
   'Образование',
   'Медицина и здоровье',
   'Фудтех и доставка',
@@ -157,11 +158,13 @@ const CANONICAL_NICHES = [
   'Другое',
 ];
 
-const NICHE_BY_LOWER = new Map(
-  CANONICAL_NICHES.map((label) => [label.toLowerCase(), label]),
-);
+const NICHE_BY_LOWER = new Map([
+  ...CANONICAL_NICHES.map((label) => [label.toLowerCase(), label]),
+  ['e-commerce', 'E-commerce и ритейл'],
+  ['ecommerce', 'E-commerce и ритейл'],
+]);
 
-const ANIMATION_TAGS = new Set(['анимация', 'анимация и микроинтеракции']);
+const ANIMATION_TAGS = new Set(['анимация']);
 
 const STYLE_TAGS = new Set([
   'минимализм',
@@ -284,11 +287,7 @@ function normalizeEagleItem(raw, index) {
     tags,
     animated:
       isVideo ||
-      tags.some((t) =>
-        ['анимация', 'анимация и микроинтеракции', 'переход'].includes(
-          t.toLowerCase(),
-        ),
-      ),
+      tags.some((t) => ['анимация', 'переход'].includes(t.toLowerCase())),
     isVideo,
     preview,
     poster,

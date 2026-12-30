@@ -1,5 +1,31 @@
 [
   {
+    "id": "MY9R8WE7ZLNM2",
+    "name": "B3 – Circular Stepper Highlights (São Tomé & Príncipe)",
+    "url": "https://cip.gov.st/",
+    "annotation": "Тонкая круговая дуга с точками-индикаторами, разделяющая общий счётчик (01/05) и текущий слайд (01), мягкое тонирование фоновой фотографии природы в глубокий тёмно-зелёный цвет для контраста с белой антиквой в заголовках, а также аккуратная сборка контента по центру и справа (скруглённое фото-карточка + крупная цифра срока и короткое описание).",
+    "tags": [
+      "Скроллителлинг",
+      "Другое"
+    ],
+    "ext": "png",
+    "width": 1920,
+    "height": 1080,
+    "folders": [
+      "Блоки"
+    ],
+    "palette": [
+      "#0E351D",
+      "#ECEFEE",
+      "#244541",
+      "#677F71",
+      "#565B54"
+    ],
+    "mediaPath": "/eagle-media/MY9R8WE7ZLNM2.png",
+    "mediaExt": "png",
+    "mtime": 1798612170020
+  },
+  {
     "id": "MY9QUB1KNDDLW",
     "name": "L6 – Art Mail Club (Keep Smiling)",
     "url": "https://artmailclub.keepsmiling.co/",
